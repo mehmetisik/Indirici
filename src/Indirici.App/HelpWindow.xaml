@@ -1,0 +1,96 @@
+<Window x:Class="Indirici.App.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nasıl kullanılır? — İndirici" Width="680" Height="640" MinWidth="460" MinHeight="360" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" FontSize="13">
+    <!-- Kullanıcıya dönük yardım. Eklentide ya da programda bir davranış değişince burası da güncellenir. -->
+    <Window.Resources>
+        <Style x:Key="Bolum" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,18,0,4" />
+        </Style>
+        <Style x:Key="Metin" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="20" />
+        </Style>
+    </Window.Resources>
+    <DockPanel Background="{StaticResource ZeminCubuk}" TextElement.Foreground="{StaticResource Yazi}">
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource ZeminUst}" Padding="16,10">
+            <Button Content="Kapat" MinWidth="100" HorizontalAlignment="Right" IsCancel="True" IsDefault="True" Click="Close_Click" />
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="22,6,22,20">
+                <TextBlock Style="{StaticResource Bolum}" Text="Tarayıcıdan video indirmek" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">1.  Videoyu oynat ve fareyi üzerine getir.
+2.  Sağ üst köşede çıkan mavi "İndir" düğmesine bas.
+3.  Düğme çıkmazsa tarayıcının araç çubuğundaki İndirici simgesine tıkla; bulunan videolar orada da listelenir.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Instagram" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Gönderi ve reels: videonun üzerindeki "İndir" düğmesiyle iner.
+•  Hikâye (story): hikâyeyi aç, video oynarken "İndir" düğmesine bas. Adres çubuğunda hikâyenin uzun numarası görünmelidir.
+•  Hikâye için tarayıcıda Instagram'a giriş yapmış olman gerekir.
+•  Yalnız videolar iner; fotoğraflı hikâye ve gönderilerde düğme çıkmaz.
+•  Hikâye 24 saat sonra yayından kalkar, sonrasında indirilemez.
+•  "Öne çıkanlar" desteklenmez.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Facebook" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Akıştaki videolar, Watch ve reels: videonun üzerindeki "İndir" düğmesiyle iner.
+•  Yalnız arkadaşlara ya da bir gruba açık videolar için tarayıcıda Facebook'a giriş yapmış olman gerekir.
+•  Facebook hikâyeleri desteklenmez.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="X, TikTok, Reddit ve diğerleri" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Düğme çıkan siteler: X (Twitter), TikTok, Reddit, Pinterest, LinkedIn, Twitch (klip ve geçmiş yayın), Tumblr, Dailymotion, VK, Streamable, Rumble, 9GAG, TED, Bilibili.
+•  Reddit ve Vimeo giriş ister: tarayıcıda hesabın açıkken indir.
+•  Akışta doğru video bulunamazsa gönderinin kendi sayfasını aç, oradan indir.
+•  Listede olmayan sitelerde: tarayıcıdaki İndirici simgesine tıkla, "Bu sayfayı yt-dlp ile dene"ye bas.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Dosya indirmeleri" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Tarayıcıda herhangi bir dosya indirmeye başlarsan (zip, pdf, exe…) indirme kendiliğinden İndirici'ye geçer ve tarayıcıdaki iptal edilir. 100 KB'tan küçük dosyalar tarayıcıda kalır.
+•  Bunu istemezsen tarayıcıdaki İndirici simgesine tıklayıp "Tarayıcı indirmelerini İndirici'ye devret" işaretini kaldır.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="İndirme sürerken" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  İndirme bitene kadar bilgisayar kendiliğinden uyumaz; ekran her zamanki gibi kapanabilir. Sen uyutursan ya da kapağı kapatırsan uyur.
+•  İnternet kesilirse "İnternet bekleniyor" yazar; bağlantı gelince indirme kendiliğinden sürer. Beklemesini istemezsen "Durdur"a bas.
+•  Başka bir pencereyle uğraşırken indirme biter ya da hata verirse Windows bildirimi çıkar; tıklayınca İndirici açılır. Bildirim çıkmıyorsa Windows'ta "Rahatsız etme" açık olabilir.
+•  Görev çubuğundaki simgede ilerleme görünür; sarı renk internet beklendiğini gösterir.
+•  Diske sığmayacak indirme durdurulur, ne kadar yer gerektiği yazılır. Yer açıp "Devam Et"e bas. Videoların bir kısmında birleştirme için dosyanın yaklaşık iki katı yer gerekir.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Kapatmak ve kaldırmak" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Penceredeki X'e basınca program sorar: simge durumuna küçült ya da kapat. Küçültünce program görev çubuğundan kalkar, saatin yanındaki simgede çalışır ve indirmeler sürer.
+•  Simgeye tıklayınca pencere açılır; sağ tıklayınca "Çıkış" çıkar. Simge görünmüyorsa saatin yanındaki ^ okuna bas; oradan saatin yanına sürükleyebilirsin.
+•  Görevler › Çıkış sormadan kapatır. Yarım indirmeler saklanır, sonra "Devam Et" ile sürer.
+•  Biten bir indirmeyi kaldırırken program sorar: yalnız listeden mi kaldırılsın, dosya diskten de silinsin mi?
+•  Yarım bir indirmeyi listeden kaldırırsan inen kısmı silinir; program önce uyarır.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="YouTube" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Video sayfasındaki "İndir" düğmesiyle ya da bağlantısını "URL Ekle"ye yapıştırarak iner.
+•  Kalite sınırı Seçenekler'den ayarlanır. 1080p çoğu ekran için yeterlidir.
+•  "Geçici olarak engelledi" yazarsa YouTube bağlantından çok istek geldiğini düşünüyordur. Birkaç saat bekle; sık denemek engeli uzatabilir.
+•  Beklemek istemezsen Seçenekler'de "YouTube engellerse tarayıcıdaki oturumumu kullan" ayarı var. Hesabın için risklidir; açarken program riskleri gösterir. Açtıktan sonra videoyu tarayıcıdaki "İndir" düğmesiyle yeniden başlat.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Bağlantıyı elle eklemek" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Bağlantıyı kopyala, "URL Ekle"ye bas (ya da listede Ctrl+V).
+•  Dosya ve video sayfası bağlantıları eklenebilir. Adres bir web sayfasıysa program içindeki videoyu arar.
+•  Bu yolda tarayıcıdaki oturumun kullanılmaz. Giriş isteyen videoları (hikâye, özel gönderi) tarayıcıdaki düğmeyle indir.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Hata verirse" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Nedeni listedeki "Açıklama" sütununda yazar.
+•  "Oturum istiyor": tarayıcıda siteye giriş yap, sayfayı yenile, yeniden indir.
+•  "Erişim reddedildi (403)": bağlantının süresi dolmuş ya da site izin vermiyor olabilir. Sayfayı yenileyip bir kez daha dene.
+•  "DRM ile korunuyor": Netflix gibi ücretli yayınların videoları indirilemez.
+•  Sorun sürerse Yardım menüsündeki "Tanı raporu"nu al; nedenini bulmaya yarar.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Düğme hiç çıkmıyorsa" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Program güncellendikten sonra eklenti de yenilenmelidir: tarayıcıda chrome://extensions sayfasını aç, İndirici'nin altındaki yenile okuna bas, sonra açık site sayfalarını yenile (F5).</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Bilmen gerekenler" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">•  Giriş isteyen sitelerde eklenti, oturum bilgini yalnız bu bilgisayardaki programa verir; program onu videoyu istemek için siteye gönderir. YouTube'a yalnız sen Seçenekler'den izin verirsen ve YouTube engellerse gönderilir. Diskte şifreli durur, indirme bitince silinir.
+•  Başkasının videosunu yeniden paylaşmadan önce iznini al.</TextBlock>
+
+                <TextBlock Style="{StaticResource Bolum}" Text="Kısayollar" />
+                <TextBlock Style="{StaticResource Metin}" xml:space="preserve">F1: bu sayfa   ·   Ctrl+N: URL ekle   ·   Ctrl+V: kopyalanan bağlantıyı ekle   ·   Del: kaldır</TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

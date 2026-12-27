@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="22" height="22" />
+    <h1>İndirici</h1>
+    <span id="status" class="status" title="">
+      <span class="dot"></span><span id="statusText">Denetleniyor…</span>
+    </span>
+  </header>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <section>
+    <h2>Bu sayfada bulunanlar</h2>
+    <ul id="list"></ul>
+    <p id="empty" class="empty" hidden>
+      Henüz video ya da ses yakalanmadı. Videoyu oynatmayı deneyin; oynatılan dosyalar burada görünür.
+    </p>
+    <div class="page-try">
+      <button id="tryPage" class="secondary" type="button">Bu sayfayı yt-dlp ile dene</button>
+      <span class="hint">Düğme çıkmayan sitelerde: Vimeo ve binlercesi</span>
+    </div>
+  </section>
+
+  <section id="liteSection" hidden>
+    <h2>Tarayıcıda indirilenler <button id="liteClear" class="link" type="button">Bitenleri temizle</button></h2>
+    <ul id="liteList"></ul>
+  </section>
+
+  <footer>
+    <label class="toggle">
+      <input type="checkbox" id="intercept" />
+      <span>Tarayıcı indirmelerini İndirici'ye devret</span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="browserOnly" />
+      <span>Programsız mod (yalnız tarayıcıda indir)</span>
+    </label>
+    <p class="hint">Programsız modda film sitesi akışları (HLS) tarayıcıda indirilir. YouTube ve sosyal ağlar için program gerekir.
+      Program kurulu değilse akışlar zaten kendiliğinden tarayıcıda indirilir.</p>
+    <p class="hint">Bağlantıya sağ tıklayıp <b>İndirici ile indir</b> de diyebilirsiniz. Ayrıntılar programın <b>Yardım › Nasıl kullanılır?</b> sayfasında.</p>
+  </footer>
+
+  <script src="sites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

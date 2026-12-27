@@ -1,0 +1,192 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Renkler. Görünümü değiştirmek için önce buraya bakın. -->
+    <SolidColorBrush x:Key="ZeminUst" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="ZeminCubuk" Color="#383838" />
+    <SolidColorBrush x:Key="ZeminListe" Color="#303030" />
+    <SolidColorBrush x:Key="ZeminBaslik" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="Cizgi" Color="#4A4A4A" />
+    <SolidColorBrush x:Key="Yazi" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="YaziSoluk" Color="#B8B8B8" />
+    <SolidColorBrush x:Key="SatirUstunde" Color="#3D3D3D" />
+    <SolidColorBrush x:Key="SatirSecili" Color="#2F5878" />
+    <SolidColorBrush x:Key="Ilerleme" Color="#4FB3A5" />
+
+    <LinearGradientBrush x:Key="SimgeRengi" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#63D2B4" Offset="0" />
+        <GradientStop Color="#7FA6E8" Offset="0.55" />
+        <GradientStop Color="#C98AE0" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Araç çubuğu simgeleri: 24x24 alana çizgiyle çizilir. -->
+    <Geometry x:Key="SimgeEkle">M9,3 H15 V9 H21 V15 H15 V21 H9 V15 H3 V9 H9 Z</Geometry>
+    <Geometry x:Key="SimgeDevam">M12,2 A10,10 0 1 1 11.99,2 Z M12,7 V16.5 M8,12.5 L12,16.5 L16,12.5</Geometry>
+    <Geometry x:Key="SimgeDurdur">M12,2 A10,10 0 1 1 11.99,2 Z M9.5,8 V16 M14.5,8 V16</Geometry>
+    <Geometry x:Key="SimgeSil">M4,6 H20 M9,6 V3 H15 V6 M6,6 L7,21 H17 L18,6 M10,10 V17 M14,10 V17</Geometry>
+    <Geometry x:Key="SimgeTemizle">M4,6 H20 M9,6 V3 H15 V6 M6,6 L7,21 H17 L18,6 M9,13.5 L11.3,16 L15.2,11</Geometry>
+    <Geometry x:Key="SimgeHepsiBasla">M7,7 H21 V21 H7 Z M3,16 V3 H16 M14,10.5 V17.5 M11,14.5 L14,17.5 L17,14.5</Geometry>
+    <Geometry x:Key="SimgeHepsiDur">M7,7 H21 V21 H7 Z M3,16 V3 H16 M12,11 V17 M16,11 V17</Geometry>
+    <Geometry x:Key="SimgeKlasor">M2.5,5 H9.5 L12,8 H21.5 V19.5 H2.5 Z M2.5,11 H21.5</Geometry>
+    <Geometry x:Key="SimgeAyar">M19.0,10.1 L21.8,10.3 L21.8,13.7 L19.0,13.9 L18.2,15.6 L20.2,17.7 L17.7,20.2 L15.6,18.2 L13.9,19.0 L13.7,21.8 L10.3,21.8 L10.1,19.0 L8.4,18.2 L6.3,20.2 L3.8,17.7 L5.8,15.6 L5.0,13.9 L2.2,13.7 L2.2,10.3 L5.0,10.1 L5.8,8.4 L3.8,6.3 L6.3,3.8 L8.4,5.8 L10.1,5.0 L10.3,2.2 L13.7,2.2 L13.9,5.0 L15.6,5.8 L17.7,3.8 L20.2,6.3 L18.2,8.4 Z M12,8.8 A3.2,3.2 0 1 1 11.99,8.8 Z</Geometry>
+
+    <!-- Araç çubuğu düğmesi: Tag = simge, Content = yazı. Kullanılamıyorsa gri. -->
+    <Style x:Key="CubukDugmesi" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Yazi}" />
+        <Setter Property="MinWidth" Value="74" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Zemin" Background="Transparent" CornerRadius="4" Padding="7,6,7,5">
+                        <StackPanel>
+                            <Viewbox Width="32" Height="32" HorizontalAlignment="Center">
+                                <Canvas Width="24" Height="24">
+                                    <Path x:Name="Simge" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Stroke="{StaticResource SimgeRengi}" StrokeThickness="1.5"
+                                          StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock x:Name="Metin" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                       HorizontalAlignment="Center" Margin="0,6,0,0" FontSize="12" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Zemin" Property="Background" Value="#4B4B4B" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Zemin" Property="Background" Value="#2A2A2A" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Simge" Property="Stroke" Value="#808080" />
+                            <Setter TargetName="Metin" Property="Foreground" Value="#8C8C8C" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Üst menü başlığı. Açılan listedeki öğeler Windows 11 temasında kalır. -->
+    <Style x:Key="UstMenu" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource Yazi}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Zemin" Background="Transparent" CornerRadius="3" Padding="10,5">
+                        <Grid>
+                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" />
+                            <Popup x:Name="PART_Popup" Placement="Bottom" VerticalOffset="5" HorizontalOffset="-10" AllowsTransparency="True" Focusable="False"
+                                   PopupAnimation="Fade" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                                <Border Background="#2B2B2B" BorderBrush="{StaticResource Cizgi}" BorderThickness="1" CornerRadius="6" Padding="2" MinWidth="200">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Zemin" Property="Background" Value="#3D3D3D" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CubukAyrac" TargetType="Border">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Margin" Value="6,10" />
+        <Setter Property="Background" Value="#565656" />
+    </Style>
+
+    <!-- Sütun başlığı: kenarındaki tutamaçlarla genişlik değişir, tıklayınca sıralanır. -->
+    <Style x:Key="Tutamac" TargetType="Thumb">
+        <Setter Property="Width" Value="7" />
+        <Setter Property="Cursor" Value="SizeWE" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border Background="Transparent" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ListeBasligi" TargetType="DataGridColumnHeader">
+        <Setter Property="Foreground" Value="{StaticResource Yazi}" />
+        <Setter Property="Height" Value="27" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Grid>
+                        <Border x:Name="Zemin" Background="{StaticResource ZeminBaslik}" BorderBrush="{StaticResource Cizgi}"
+                                BorderThickness="0,0,1,1" Padding="6,0">
+                            <DockPanel LastChildFill="True">
+                                <TextBlock x:Name="Ok" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="9" Margin="4,0,0,0"
+                                           Foreground="{StaticResource YaziSoluk}" />
+                                <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                        </Border>
+                        <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Style="{StaticResource Tutamac}" />
+                        <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Style="{StaticResource Tutamac}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Zemin" Property="Background" Value="#2C2C2C" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Ascending">
+                            <Setter TargetName="Ok" Property="Text" Value="▲" />
+                        </Trigger>
+                        <Trigger Property="SortDirection" Value="Descending">
+                            <Setter TargetName="Ok" Property="Text" Value="▼" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ListeSatiri" TargetType="DataGridRow">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource Yazi}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridRow">
+                    <Border x:Name="Zemin" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                        <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Zemin" Property="Background" Value="{StaticResource SatirUstunde}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Zemin" Property="Background" Value="{StaticResource SatirSecili}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ListeHucresi" TargetType="DataGridCell">
+        <Setter Property="Foreground" Value="{StaticResource Yazi}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="Transparent" BorderBrush="{StaticResource Cizgi}" BorderThickness="0,0,1,1" Padding="6,0"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="HucreYazisi" TargetType="TextBlock">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+</ResourceDictionary>

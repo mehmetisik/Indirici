@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "İndirici",
+  "version": "1.6.0",
+  "description": "Sayfadaki videoları ve indirilebilir dosyaları yakalar, İndirici masaüstü uygulamasıyla hızlıca indirir.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7v3jUDPgxZIikL5GpZOqyTpFb5z4svvjRSIqpFSSKW3EH+jxx2Z42Nd8mKQ8Lll8ctY2KrKfXNiddLfxuY1VqbLEPwBAN0jrrSJWul+A47oOwNp8JYqQ6wBnVPchz1mw0ydep5M/HmThN0tqhaBzuf/IT18t92Ty49NaltyPuSi1DsWDGTOwMEo0NErkS+S+4npX0yrw0nZYd3qryPFQnHN9i6xSpznfj+3bdbeawVrP/Wmr6nJX1cpdG208ISSVYRo1GOCWM6m43kF3YYr4HfEvPJ4to1N+9Sl9GqB+u6U+yjsGbUaJZ3M22vqkC9veZrd/90wi11FuKNhNOBH/WQIDAQAB",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "webRequest",
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "contextMenus",
+    "cookies",
+    "notifications",
+    "webNavigation",
+    "offscreen",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "İndirici",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["sniffer.js"],
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["sites.js", "content.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ]
+}

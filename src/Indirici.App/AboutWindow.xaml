@@ -1,0 +1,29 @@
+<Window x:Class="Indirici.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hakkında — İndirici" Width="560" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" FontSize="13">
+    <!-- Her sürümde "Bu sürümde" bölümü yenilenir; sürüm numarası Indirici.App.csproj'dan gelir. -->
+    <Border Background="{StaticResource ZeminCubuk}" TextElement.Foreground="{StaticResource Yazi}" Padding="22,18">
+        <StackPanel>
+            <TextBlock Text="İndirici" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock x:Name="VersionText" Foreground="{StaticResource YaziSoluk}" Margin="0,2,0,12" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="Dosyaları ve videoları çok bağlantıyla indirir, yarım kalanı sürdürür. Tarayıcı eklentisiyle birlikte çalışır. Videoları yeniden kodlamaz; görüntü ve ses siteden geldiği gibi kalır." />
+
+            <TextBlock Text="Bu sürümde" FontSize="15" FontWeight="SemiBold" Margin="0,16,0,4" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="•  Biten indirmeyi kaldırırken program sorar: yalnız listeden mi, diskten de mi?&#10;•  Açık olduğu için silinemeyen dosya olursa haber verir.&#10;•  YouTube geçici olarak engellerse nedeni yazılır; istenirse tarayıcı oturumuyla denenir (Seçenekler, başta kapalı, risklidir).&#10;•  Kapatırken küçültülünce program saatin yanındaki simgede çalışır." />
+
+            <TextBlock Text="Emeği geçenler" FontSize="15" FontWeight="SemiBold" Margin="0,16,0,4" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="Fikir, istekler ve testler: Mehmet Işık, Sait Toksöz&#10;Programlama: Claude (Anthropic'in yapay zekâ asistanı)&#10;Kullanılan açık kaynak araçlar: yt-dlp, ffmpeg, Deno" />
+
+            <TextBlock Text="Geliştirmek için" FontSize="15" FontWeight="SemiBold" Margin="0,16,0,4" />
+            <TextBlock TextWrapping="Wrap"
+                       Text="Kaynak kodun klasöründeki AGENTS.md dosyası yapay zekâ için hazırlanmış bakım rehberidir. Bir sorun olursa Yardım › Tanı raporu çıktısını da verin." />
+
+            <Button Content="Kapat" MinWidth="100" HorizontalAlignment="Right" Margin="0,18,0,0" IsCancel="True" IsDefault="True" />
+        </StackPanel>
+    </Border>
+</Window>

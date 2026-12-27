@@ -1,0 +1,160 @@
+<Window x:Class="Indirici.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="İndirici" Height="560" Width="1120" MinWidth="800" MinHeight="380"
+        WindowStartupLocation="CenterScreen" FontSize="12"
+        Closing="Window_Closing" PreviewKeyDown="Window_PreviewKeyDown">
+    <DockPanel Background="{StaticResource ZeminCubuk}" TextElement.Foreground="{StaticResource Yazi}">
+
+        <!-- Menü -->
+        <Menu DockPanel.Dock="Top" Background="{StaticResource ZeminUst}" FontSize="12">
+            <Menu.Template>
+                <ControlTemplate TargetType="Menu">
+                    <Border Background="{TemplateBinding Background}" Padding="4,0">
+                        <ItemsPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Menu.Template>
+            <MenuItem Header="_Görevler" Style="{StaticResource UstMenu}">
+                <MenuItem Header="URL ekle…" InputGestureText="Ctrl+N" Click="Add_Click" />
+                <MenuItem Header="İndirme klasörünü aç" Click="OpenDownloads_Click" />
+                <Separator />
+                <MenuItem Header="Çıkış" Click="Exit_Click" />
+            </MenuItem>
+            <MenuItem Header="_Dosya" Style="{StaticResource UstMenu}" SubmenuOpened="Menu_Opened">
+                <MenuItem x:Name="MenuOpen" Header="Dosyayı aç" Click="OpenFile_Click" />
+                <MenuItem x:Name="MenuFolder" Header="Bulunduğu klasörü aç" Click="OpenFolder_Click" />
+                <MenuItem x:Name="MenuCopy" Header="Adresi kopyala" Click="CopyUrl_Click" />
+                <Separator />
+                <MenuItem x:Name="MenuRemove" Header="Kaldır…" InputGestureText="Del" Click="Remove_Click" />
+                <MenuItem x:Name="MenuDelete" Header="Kaldır ve dosyayı sil…" Click="RemoveAndDelete_Click" />
+            </MenuItem>
+            <MenuItem Header="İn_dirmeler" Style="{StaticResource UstMenu}" SubmenuOpened="Menu_Opened">
+                <MenuItem x:Name="MenuResume" Header="Devam et" Click="Resume_Click" />
+                <MenuItem x:Name="MenuPause" Header="Durdur" Click="Pause_Click" />
+                <Separator />
+                <MenuItem x:Name="MenuResumeAll" Header="Tümünü başlat" Click="ResumeAll_Click" />
+                <MenuItem x:Name="MenuPauseAll" Header="Tümünü durdur" Click="PauseAll_Click" />
+                <Separator />
+                <MenuItem x:Name="MenuClear" Header="Bitenleri kaldır…" Click="ClearCompleted_Click" />
+                <Separator />
+                <MenuItem Header="Seçenekler…" Click="Options_Click" />
+            </MenuItem>
+            <MenuItem Header="G_örünüm" Style="{StaticResource UstMenu}">
+                <MenuItem Header="Ada göre sırala" Tag="FileName" Click="Sort_Click" />
+                <MenuItem Header="Boyuta göre sırala" Tag="Task.TotalSize" Click="Sort_Click" />
+                <MenuItem Header="Duruma göre sırala" Tag="Task.Status" Click="Sort_Click" />
+                <MenuItem Header="Eklenme tarihine göre sırala" Tag="Task.AddedAt" Click="Sort_Click" />
+            </MenuItem>
+            <MenuItem Header="_Yardım" Style="{StaticResource UstMenu}">
+                <MenuItem Header="Nasıl kullanılır?" InputGestureText="F1" Click="Help_Click" />
+                <MenuItem Header="Tanı raporu" Click="Report_Click"
+                          ToolTip="Bir sorun olduğunda: sürümler, araç güncellemeleri ve başarısız indirmelerin kayıtları tek bir dosyada. Bu dosyayı kaynak kodla birlikte yapay zekaya verin." />
+                <Separator />
+                <MenuItem Header="Hakkında" Click="About_Click" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Araç çubuğu -->
+        <Border DockPanel.Dock="Top" BorderBrush="#6A6A6A" BorderThickness="0,1,0,0" Padding="4,4">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="AddButton" Content="URL Ekle" Tag="{StaticResource SimgeEkle}" Style="{StaticResource CubukDugmesi}"
+                        Click="Add_Click" ToolTip="Bağlantı yapıştırarak indirme başlat (Ctrl+N)" />
+                <Button x:Name="ResumeButton" Content="Devam Et" Tag="{StaticResource SimgeDevam}" Style="{StaticResource CubukDugmesi}"
+                        Click="Resume_Click" ToolTip="Seçili indirmeleri sürdür" />
+                <Button x:Name="PauseButton" Content="Durdur" Tag="{StaticResource SimgeDurdur}" Style="{StaticResource CubukDugmesi}"
+                        Click="Pause_Click" ToolTip="Seçili indirmeleri durdur; sonra kaldığı yerden sürer" />
+                <Button x:Name="RemoveButton" Content="Kaldır" Tag="{StaticResource SimgeSil}" Style="{StaticResource CubukDugmesi}"
+                        Click="Remove_Click" ToolTip="Seçilenleri kaldır (Del). Dosya diskten de silinsin mi, program sorar." />
+                <Border Style="{StaticResource CubukAyrac}" />
+                <Button x:Name="ResumeAllButton" Content="T. Başlat" Tag="{StaticResource SimgeHepsiBasla}" Style="{StaticResource CubukDugmesi}"
+                        Click="ResumeAll_Click" ToolTip="Durdurulmuş ve hata vermiş bütün indirmeleri başlat" />
+                <Button x:Name="PauseAllButton" Content="T. Durdur" Tag="{StaticResource SimgeHepsiDur}" Style="{StaticResource CubukDugmesi}"
+                        Click="PauseAll_Click" ToolTip="Bütün indirmeleri durdur" />
+                <Button x:Name="ClearButton" Content="Bitenleri Kaldır" Tag="{StaticResource SimgeTemizle}" Style="{StaticResource CubukDugmesi}"
+                        Click="ClearCompleted_Click" ToolTip="Tamamlananları kaldır. Dosyalar diskten de silinsin mi, program sorar." />
+                <Border Style="{StaticResource CubukAyrac}" />
+                <Button Content="Klasör" Tag="{StaticResource SimgeKlasor}" Style="{StaticResource CubukDugmesi}"
+                        Click="OpenDownloads_Click" ToolTip="İndirme klasörünü aç" />
+                <Button Content="Seçenekler" Tag="{StaticResource SimgeAyar}" Style="{StaticResource CubukDugmesi}"
+                        Click="Options_Click" ToolTip="Klasör, video kalitesi, bağlantı sayısı" />
+            </StackPanel>
+        </Border>
+
+        <!-- Durum çubuğu -->
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource ZeminUst}" Padding="10,5">
+            <TextBlock x:Name="SummaryText" Foreground="{StaticResource YaziSoluk}" />
+        </Border>
+
+        <!-- İndirme listesi -->
+        <Grid Margin="8,2,8,8" Background="{StaticResource ZeminListe}">
+            <DataGrid x:Name="DownloadsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectionMode="Extended" HeadersVisibility="Column" GridLinesVisibility="None"
+                      CanUserAddRows="False" CanUserResizeRows="False" RowHeight="22" MinRowHeight="22"
+                      Background="Transparent" BorderBrush="{StaticResource Cizgi}" BorderThickness="1" Padding="0"
+                      RowBackground="Transparent" AlternatingRowBackground="Transparent"
+                      ColumnHeaderStyle="{StaticResource ListeBasligi}" RowStyle="{StaticResource ListeSatiri}"
+                      CellStyle="{StaticResource ListeHucresi}"
+                      SelectionChanged="Grid_SelectionChanged" ContextMenuOpening="Grid_ContextMenuOpening"
+                      MouseDoubleClick="Grid_MouseDoubleClick" PreviewKeyDown="Grid_KeyDown">
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem x:Name="CtxOpen" Header="Dosyayı aç" Click="OpenFile_Click" />
+                        <MenuItem x:Name="CtxFolder" Header="Bulunduğu klasörü aç" Click="OpenFolder_Click" />
+                        <MenuItem x:Name="CtxCopy" Header="Adresi kopyala" Click="CopyUrl_Click" />
+                        <Separator />
+                        <MenuItem x:Name="CtxResume" Header="Devam et" Click="Resume_Click" />
+                        <MenuItem x:Name="CtxPause" Header="Durdur" Click="Pause_Click" />
+                        <Separator />
+                        <MenuItem x:Name="CtxRemove" Header="Kaldır…" Click="Remove_Click" />
+                        <MenuItem x:Name="CtxDelete" Header="Kaldır ve dosyayı sil…" Click="RemoveAndDelete_Click" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Dosya Adı" Width="*" MinWidth="230" SortMemberPath="FileName">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <DockPanel ToolTip="{Binding FileName}">
+                                    <Image Source="{Binding Icon}" Width="16" Height="16" Margin="0,0,5,0" />
+                                    <TextBlock Text="{Binding FileName}" Style="{StaticResource HucreYazisi}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Boyut" Binding="{Binding SizeText}" Width="80" SortMemberPath="Task.TotalSize"
+                                        ElementStyle="{StaticResource HucreYazisi}" />
+                    <DataGridTemplateColumn Header="Durum" Width="135" SortMemberPath="Task.Status">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <!-- Yarım indirmelerde altta ince ilerleme çizgisi -->
+                                    <Border Height="3" VerticalAlignment="Bottom" HorizontalAlignment="Left" Background="{StaticResource Ilerleme}"
+                                            Width="{Binding BarWidth}" Margin="0,18,0,0" />
+                                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource HucreYazisi}" />
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Kalan süre" Binding="{Binding EtaText}" Width="82" CanUserSort="False"
+                                        ElementStyle="{StaticResource HucreYazisi}" />
+                    <DataGridTextColumn Header="Aktarım oranı" Binding="{Binding SpeedText}" Width="95" SortMemberPath="Task.Speed"
+                                        ElementStyle="{StaticResource HucreYazisi}" />
+                    <DataGridTextColumn Header="Bağ." Binding="{Binding ConnectionsText}" Width="42" CanUserSort="False"
+                                        ElementStyle="{StaticResource HucreYazisi}" />
+                    <DataGridTextColumn Header="Eklenme" Binding="{Binding AddedText}" Width="118" SortMemberPath="Task.AddedAt"
+                                        ElementStyle="{StaticResource HucreYazisi}" />
+                    <DataGridTemplateColumn Header="Açıklama" Width="200" CanUserSort="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding NoteText}" ToolTip="{Binding NoteTip}" Style="{StaticResource HucreYazisi}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+                       TextAlignment="Center" FontSize="13" Foreground="{StaticResource YaziSoluk}" Visibility="Collapsed"
+                       Text="Henüz indirme yok.&#10;&quot;URL Ekle&quot;ye basın ya da tarayıcıdaki eklentiden indirin." />
+        </Grid>
+    </DockPanel>
+</Window>

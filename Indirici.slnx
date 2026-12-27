@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Indirici.App/Indirici.App.csproj" />
+    <Project Path="src/Indirici.Cli/Indirici.Cli.csproj" />
+    <Project Path="src/Indirici.Core/Indirici.Core.csproj" />
+    <Project Path="src/Indirici.Host/Indirici.Host.csproj" />
+  </Folder>
+</Solution>
